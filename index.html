@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+
+<style>
+  body {
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+  }
+
+  .box {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    z-index: 1;
+  }
+
+  h1 {
+    color: #ff4d6d;
+    margin-bottom: 15px;
+  }
+
+  button {
+    font-size: 18px;
+    padding: 12px 24px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  #yesBtn {
+    background: #ff4d6d;
+    color: white;
+  }
+
+  #noBtn {
+    background: #ddd;
+  }
+
+  /* POPUP OVERLAY */
+  .popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 5;
+  }
+
+  .popup-content {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    animation: pop 0.4s ease;
+  }
+
+  @keyframes pop {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .heart {
+    font-size: 80px;
+    animation: beat 1s infinite;
+  }
+
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+
+  .teddy {
+    font-size: 60px;
+    margin-top: 10px;
+  }
+
+  .arrow {
+    font-size: 40px;
+    animation: move 1s infinite alternate;
+  }
+
+  @keyframes move {
+    from { transform: translateX(0); }
+    to { transform: translateX(15px); }
+  }
+
+  /* KISSING EMOJI */
+  .kiss {
+    font-size: 40px;
+    margin-top: 20px;
+    animation: kissMove 1.2s infinite alternate;
+  }
+
+  @keyframes kissMove {
+    0% {
+      transform: translateY(0) scale(1);
+      opacity: 0.8;
+    }
+    100% {
+      transform: translateY(-10px) scale(1.2);
+      opacity: 1;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="box" id="mainBox">
+  <h1>Will you be the Valentine of<br><b>Sagar waghmare</b>? 💘</h1>
+  <button id="yesBtn">Yes 💖</button>
+  <button id="noBtn">No 🙈</button>
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <div class="heart">💖</div>
+    <h2>Think again 😌</h2>
+    <p>You are missing a very good chance majhi vaishu bal!</p>
+    <div class="teddy">🧸</div>
+    <div class="arrow">👉 YES</div>
+    <p style="font-size:18px;">(Tap anywhere)</p>
+  </div>
+</div>
+
+<script>
+  let noCount = 0;
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const popup = document.getElementById("popup");
+  const box = document.getElementById("mainBox");
+
+  noBtn.addEventListener("click", () => {
+    noCount++;
+    popup.style.display = "flex";
+
+    let scale = 1 + noCount * 0.4;
+    yesBtn.style.transform = `scale(${scale})`;
+
+    if (noCount >= 4) {
+      yesBtn.style.position = "fixed";
+      yesBtn.style.top = "0";
+      yesBtn.style.left = "0";
+      yesBtn.style.width = "100vw";
+      yesBtn.style.height = "100vh";
+      yesBtn.style.fontSize = "42px";
+      yesBtn.innerText = "YES 💖";
+      noBtn.style.display = "none";
+    }
+  });
+
+  popup.addEventListener("click", () => {
+    popup.style.display = "none";
+  });
+
+  yesBtn.addEventListener("click", () => {
+    box.innerHTML = `
+      <h1>😎 I knew it!</h1>
+      <p style="font-size:24px; color:#ff4d6d;">
+        Abbe 😏 you love me a lot majhi rasmalai 💖
+      </p>
+      <div class="kiss">😘💋😘💋</div>
+    `;
+  });
+</script>
+
+</body>
+</html>
